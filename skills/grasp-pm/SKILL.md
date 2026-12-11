@@ -72,10 +72,10 @@ Context: <what you already know, so the agent doesn't rediscover it: paths with 
   the pattern to copy, findings>
 Decisions the user made. Build them as written:
   D2 · retries live in the HTTP client · jobs aren't idempotent
-Seams, the contracts with other parts. Don't change one; report it if it can't work:
+Seams, the contracts with other parts. Don't change one. Report it if it can't work:
   S1 · you call shouldRetry(err, attempt): boolean · P1 writes it in src/http/retry.ts
   S2 · you provide send(req): Promise<Res>, throws HttpError
-Scope: you own src/http/client.ts. Edit no other file; src/http/retry.ts belongs to P1.
+Scope: you own src/http/client.ts. Edit no other file. src/http/retry.ts belongs to P1.
 Rules: <the user's standing rules that apply>. Don't commit. Leave no TODO markers.
   Write the least code that meets the goal, in the style of the code around it: no extra
   options, abstractions or refactors. Where this brief leaves something open, make the
@@ -86,7 +86,7 @@ Report in 15 lines or fewer, with no diffs:
   Files: each file, and what changed in 6 words
   Built: what now exists, in 10 words or fewer
   Seams: each seam you provide, exactly as built: the signature or shape, and its file:line
-  Checked: what you ran, and its result line
+  Checked: what you ran, and its result line. Mark anything you didn't check "not verified"
   Calls: each choice this brief didn't settle that someone could want different (a limit,
     a default, an error behaviour, a public name, a data shape, a dependency), one per line:
     <choice> | over <alternative> | because <reason> | <file:line>
@@ -95,7 +95,8 @@ Report in 15 lines or fewer, with no diffs:
   Blocked: anything you couldn't do
 ```
 
-- **Tests line.** Parts that build side by side don't run the suites: "Don't run test suites; one run happens after every part lands. A compile or syntax check of your files is fine." A part runs its own check ("Run <check> once at the end and report the result line.") when it's alone in its wave, when a later wave needs it working, or when the test is its spec.
+- **Tests line.** Parts that build side by side don't run the suites: "Don't run test suites. One run happens after every part lands. A compile or syntax check of your files is fine." A part runs its own check ("Run <check> once at the end and report the result line.") when it's alone in its wave, when a later wave needs it working, or when the test is its spec.
+- **Plain wording.** The agent can't ask what you meant, so every sentence in a brief needs one reading. Give one instruction per sentence, as a command: "Read `src/auth.ts`. Find `verifyToken`." Write each condition as its own "If X, do Y." sentence. Use the exact same name for a file, a function or a seam every time, and never reword a path. Put three or more steps in a numbered list.
 - **Before you send it,** check that every journal decision the part touches is in the brief, every seam it crosses is spelled out (formats, units, names), every file it might touch has an owner, and the Tests line is there. Whatever is still open is the agent's to call.
 
 ## 3. Start the agents and keep the board
